@@ -1,0 +1,87 @@
+.protected-checkout {
+  position: relative;
+  isolation: isolate;
+  -webkit-touch-callout: none;
+}
+
+.protected-checkout img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: inherit;
+}
+
+.protected-checkout input,
+.protected-checkout button,
+.protected-checkout a,
+.protected-checkout [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.protected-checkout .payment-row,
+.protected-checkout .payment-step,
+.protected-checkout .customer-step,
+.protected-checkout .instructions-card,
+.protected-checkout .upload-card,
+.protected-checkout .status-card {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.anti-capture-overlay {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: rgba(15, 21, 38, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: all;
+  transition: opacity 100ms linear, visibility 100ms linear;
+}
+
+.anti-capture-overlay[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.anti-capture-overlay__card {
+  width: min(calc(100vw - 40px), 420px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(20, 27, 46, 0.96);
+  color: #fff;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+}
+
+.anti-capture-overlay__card strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.anti-capture-overlay__card span {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media print {
+  .protected-checkout {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anti-capture-overlay {
+    transition: none;
+  }
+}
